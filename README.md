@@ -11,6 +11,7 @@ This package contains the image-measuring code, the synthetic test images, the f
 | `synthetic/sensitivity/` | 188 synthetic images for line width, hue gap, brightness and parallel lines, with ground truth and results of version 1.3.0 |
 | `synthetic/width/` | 48 synthetic images of the additional line-width test (target widths 3.2 to 5.2 px), with the plan, widths and results for seeds 1 to 20 |
 | `field/` | Field-test images of the nine analyzed duct systems, each traced by three annotators, reference lengths per color, measured lengths, line widths and the analysis scripts |
+| `field/pilot/` | Measured lengths of the pilot images of one further system, used to set the annotation procedure before the field test (images not included) |
 
 Each folder has its own README with the file formats.
 
@@ -72,6 +73,26 @@ python synthetic/width/scripts/measure_width.py synthetic/width
 python synthetic/width/scripts/run_width.py synthetic/width synthetic/sensitivity
 python synthetic/width/scripts/summarise.py synthetic/width
 ```
+
+Sheet-area illustration (Section 4 and Section S8 of the paper; assumed airflows, not a validation of real area or cost):
+
+```
+python field/scripts/area_illustration.py
+```
+
+It prints the assumed duct sizes and the total sheet-area errors for seed 1, for Q0 = 1000, 2000 and 4000 cfm and over seeds 1 to 20, and stops with an error unless they agree with the values in the paper.
+
+Line width (FWHM) of the synthetic images. `measure_width.py` takes the set folder, a file pattern and the half width of the cross-section in px (default 15). It always writes `widths_fwhm.csv` into the set folder, so run it on a copy that holds only the `images/` folder:
+
+```
+mkdir -p tmp_width tmp_sensitivity
+cp -r synthetic/width/images tmp_width/
+cp -r synthetic/sensitivity/images tmp_sensitivity/
+python synthetic/width/scripts/measure_width.py tmp_width
+python synthetic/width/scripts/measure_width.py tmp_sensitivity "T_*.png" 25
+```
+
+The first gives `tmp_width/widths_fwhm.csv`, identical to `synthetic/width/widths_fwhm.csv` (half width 15 px). The second gives `tmp_sensitivity/widths_fwhm.csv`, identical to `synthetic/sensitivity/widths_fwhm_T.csv`; it needs the half width of 25 px because the cross-section of plus or minus 15 px cuts the nominal 30 px lines off at 30.0 px (31.2 px with 25 px; all other widths are the same with both settings). The field line widths use `field/scripts/measure_line_width.py` (half width 15 px), shown above.
 
 The generators recreate the stored images pixel for pixel. Note that `measure_width.py`, `run_width.py` and `summarise.py` in `synthetic/width/` write their output files into the set folder, replacing the stored files of the same name; run them on a copy if the stored files should be kept.
 

@@ -10,17 +10,30 @@ System names: `ME1_AHU2` (ME1 AHU/2), `newR01` (M&E-newR01 A/C), `F-110`, `F-111
 - Each image has a black reference bar of 5 m.
 
 ## Reference lengths
-Reference lengths were computed from the DWG geometry as the duct center-line starting at the face of the unit. The discharge taper and any flexible connector attached to the unit are included, elbows are measured on the arc, and reducers and transitions are included. Terminal flexible ducts before the diffusers, grilles and collars are excluded. At a tee the branch is measured to the center-line of the main duct, and the main duct is counted through the junction. The length of a reducer was assigned to a color by hand for each system. The reference of each color includes all duct routes of that color, also segments that an annotator did not draw. The source CAD drawings are not part of this package.
+Reference lengths were computed from the DWG geometry as the duct center-line starting at the face of the unit. The discharge taper and any flexible connector attached to the unit are included, elbows are measured on the arc, and reducers and transitions are included. Terminal flexible ducts before the diffusers, grilles and collars are excluded. At a tee the branch is measured to the center-line of the main duct, and the main duct is counted through the junction. The length of a reducer was assigned to a color by hand for each system; every reducer between two colors is counted with the larger, upstream duct, so the color changes at the small end (`results/reducer_boundaries.csv`). The reference of each color includes all duct routes of that color, also segments that an annotator did not draw. The source CAD drawings are not part of this package.
 
 ## Files in `results/`
 | File | Content |
 |---|---|
 | `reference_per_colour.csv` | Reference length per system and color, m, as used in scoring |
 | `omitted_ducts.csv` | Ducts that an annotator did not draw: system, set, color, length in m. Used only in the secondary analysis, in which this length is subtracted from the reference of that color in that image |
+| `reducer_boundaries.csv` | The 16 reducers between two colors in the nine systems and the color their length is counted with (see below) |
 | `erased_boxes.csv` | Box painted white in each image |
 | `per_colour.csv` | Measured length and error per image and color, seed 1, both bases |
 | `per_image.csv` | Total length, error and per-color MAPE per image, seed 1, both bases (`mape_le_5` = 1 when the MAPE is 5% or less) |
 | `seeds20_per_colour.csv`, `seeds20_per_image.csv` | The same for seeds 1 to 20 |
+
+## Reducers between colors, `results/reducer_boundaries.csv`
+One row per reducer whose two ends are drawn in different colors (16 reducers; `F-110` has none). Columns:
+- `system`, `reducer_id`.
+- `upstream_size`, `downstream_size`: duct size at the large and the small end, W x H, from the labels in the DWG (in. or mm as labeled). Two cells are blank because the drawing has no label for that duct: the red duct of `F-111-1` (drawn width 0.650 m) and the magenta end duct of `F-111-2` (drawn width 0.200 m).
+- `upstream_colour`, `downstream_colour`: the colors of the ducts at the two ends.
+- `reducer_length_m`: length of the reducer, m. For `newR01-R1` to `R3` it is measured along the center line, which shifts sideways in `R2` and `R3` (axial length 0.200 m each); `newR01-R4` is the axial length.
+- `length_assigned_to`: the color whose reference length includes the reducer. In all 16 rows this is the upstream (larger) color.
+- `adjustment_m`: length moved by hand between colors in the scoring reference, m; 0 where the color change already lay at the small end. Two rows were moved: `newR01-R4`, 0.225 m from cyan to magenta (0.150 m half length plus 0.075 m sideways step of the center line; the working script had split this reducer at mid-length), and `FCU-211-1-R1`, the full 0.680 m from green to red (the geometry file had grouped the reducer with the green duct). Both moves are already contained in `reference_per_colour.csv`.
+- `note`: source of the sizes and remarks. In `F-111-2` green covers two labeled sizes (22 x 20 in and 22 x 16 in) with no reducer and no color change between them.
+
+Limitations: the table was compiled afterwards from the DWG outlines and the scoring reference; positions agree with the reference to about 0.002 m (rounding). The annotation guide asked annotators to include reducers but did not say with which color.
 
 Bases: `number_erased` (main) and `as_sent` (before number removal; the colored number is measured as duct where its color matches).
 
@@ -41,6 +54,7 @@ A piece is a stretch of line between junctions, bends of the skeleton or gaps, n
 - `scripts/measure_field.py <seeds> <output csv>`: measures every image of both bases (54 images) with the given seeds (for example `1` or `1-20`) and writes one row per system, set, basis, seed and color (same format as `seeds20_per_colour.csv`). Each cluster returned by the measuring function is assigned to the nearest hue among the colors of that system, using the nominal colors red (245, 10, 10), green (10, 165, 15), blue (15, 10, 225), magenta (240, 10, 185), yellow (230, 200, 10) and cyan (10, 205, 215), and lengths are summed per color.
 - `scripts/analyse_field.py [measured csv]`: computes all field statistics for the nine included systems from `results/seeds20_per_colour.csv` or from a re-measured file. It stops with an error unless it finds 9 systems, 27 images, 99 per-color values and 203 line-width pieces.
 - `scripts/measure_line_width.py <field folder> <output folder>`: recomputes the line-width tables.
+- `scripts/area_illustration.py`: sheet-area illustration with assumed airflows (Section 4 and Section S8 of the paper). Each color gets the airflow Q_i = Q0 (n - i + 1) / n in the order of the colors in `reference_per_colour.csv` (n colors, Q0 = 2000 cfm; also 1000 and 4000 cfm) and a friction rate of 0.1 in. wc per 100 ft; De from FR = 0.12317 Q^1.82 De^-4.86, W = 1.317 De and H = W / 2, each rounded to the nearest even inch (H from the unrounded W); area per color A = [0.545 (W + H) + 1] L (A in ft2, W and H in inches, L in m), with the same size for the measured and the reference length, number-erased images. It prints the total-area errors for seed 1 and seeds 1 to 20 and stops with an error unless they agree with the paper. In `F-110` and `F-111-2` the green color covers two drawn sizes; the illustration still gives one size to each color.
 
 ## Measures
 - Percentage error = 100 x (measured - reference) / reference, computed in this form. One per-color value lies at exactly 5% in some seeds, so a different but algebraically equal form, such as 100 x (measured / reference - 1), can change the count of colors within 5% by one through floating-point rounding.
