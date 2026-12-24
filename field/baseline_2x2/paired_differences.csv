@@ -1,0 +1,11 @@
+outcome,contrast,meaning,median_seed1,minimum_seed1,maximum_seed1,mean_seed1,better_seed1,unchanged_seed1,worse_seed1,median_over_seeds_min,median_over_seeds_max,mean_over_seeds_min,mean_over_seeds_max
+image MAPE,B-A,"geometry, long side",-0.6727,-4.7859,0.4559,-1.1772,15,0,12,-0.6727,-0.5768,-1.195,-1.0623
+image MAPE,D-C,"geometry, long minus short side",-0.7024,-4.8361,0.308,-1.1627,20,1,6,-0.7087,-0.5831,-1.1839,-1.0612
+image MAPE,C-A,"scale, pixel count",-0.2255,-0.7488,0.518,-0.1706,18,0,9,-0.2302,-0.2082,-0.2065,-0.1705
+image MAPE,D-B,"scale, geometric length",-0.3119,-0.8825,0.6548,-0.1561,17,0,10,-0.3237,-0.2815,-0.2097,-0.1373
+image MAPE,(D-C)-(B-A),interaction,-0.0075,-0.5036,0.6596,0.0145,,,,-0.0076,-0.0062,-0.0208,0.0354
+absolute total error,B-A,"geometry, long side",-0.1662,-5.116,0.5188,-1.3382,14,0,13,-0.1662,0.1685,-1.3507,-1.1433
+absolute total error,D-C,"geometry, long minus short side",-0.2641,-4.8358,0.4786,-0.9969,18,0,9,-0.407,-0.1679,-1.0279,-0.8201
+absolute total error,C-A,"scale, pixel count",-0.7657,-1.2478,1.0823,-0.7131,25,0,2,-0.933,-0.7561,-0.7518,-0.688
+absolute total error,D-B,"scale, geometric length",-0.7622,-1.2417,1.084,-0.3718,18,0,9,-0.8181,-0.7615,-0.4373,-0.3526
+absolute total error,(D-C)-(B-A),interaction,0.0027,-0.7746,2.0609,0.3413,,,,0.0027,0.0038,0.2703,0.3792

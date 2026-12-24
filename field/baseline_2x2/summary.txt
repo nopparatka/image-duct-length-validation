@@ -1,0 +1,56 @@
+Rows 7920; failed or lost 0
+Configuration D against the stored results: 1980 values, largest difference 0.0000 m
+
+Configuration: seed 1 [minimum to maximum over seeds 1-20]
+  A mape_pct                            3.774  median    3.777  [3.768 to 3.970]
+  A signed_total_error_pct             -3.149  median   -3.150  [-3.568 to -3.125]
+  A mean_abs_total_error_pct            3.157  median    3.158  [3.136 to 3.576]
+  A max_abs_total_error_pct             7.354  median    7.354  [7.225 to 14.535]
+  A images_pass_of_27                  18.000  median   18.000  [16.000 to 18.000]
+  A colours_within_5pct_of_99          75.000  median   75.000  [75.000 to 75.000]
+  A images_all_colours_within_5pct     11.000  median   11.000  [11.000 to 11.000]
+  B mape_pct                            2.712  median    2.724  [2.695 to 3.002]
+  B signed_total_error_pct             -1.623  median   -1.624  [-2.256 to -1.600]
+  B mean_abs_total_error_pct            1.819  median    1.821  [1.786 to 2.432]
+  B max_abs_total_error_pct             5.849  median    5.849  [5.708 to 16.162]
+  B images_pass_of_27                  23.000  median   23.000  [22.000 to 23.000]
+  B colours_within_5pct_of_99          88.000  median   88.000  [87.000 to 88.000]
+  B images_all_colours_within_5pct     18.000  median   18.000  [17.000 to 18.000]
+  C mape_pct                            3.562  median    3.560  [3.535 to 3.748]
+  C signed_total_error_pct             -2.169  median   -2.170  [-2.591 to -2.145]
+  C mean_abs_total_error_pct            2.444  median    2.449  [2.419 to 2.862]
+  C max_abs_total_error_pct             6.608  median    6.608  [6.479 to 13.867]
+  C images_pass_of_27                  20.000  median   20.000  [19.000 to 20.000]
+  C colours_within_5pct_of_99          77.000  median   77.000  [76.000 to 77.000]
+  C images_all_colours_within_5pct     11.000  median   11.000  [11.000 to 11.000]
+  D mape_pct                            2.509  median    2.517  [2.468 to 2.775]
+  D signed_total_error_pct             -0.629  median   -0.630  [-1.267 to -0.605]
+  D mean_abs_total_error_pct            1.447  median    1.448  [1.421 to 2.004]
+  D max_abs_total_error_pct             5.092  median    5.092  [4.949 to 15.507]
+  D images_pass_of_27                  24.000  median   24.000  [23.000 to 24.000]
+  D colours_within_5pct_of_99          88.000  median   88.000  [87.000 to 89.000]
+  D images_all_colours_within_5pct     17.000  median   17.000  [17.000 to 18.000]
+
+Paired differences per image, percentage points (negative favors the second method)
+  image MAPE            B-A          median -0.673 mean -1.177 range -4.786 to +0.456  better/unchanged/worse 15/0/12  medians over seeds -0.673 to -0.577
+  image MAPE            D-C          median -0.702 mean -1.163 range -4.836 to +0.308  better/unchanged/worse 20/1/6  medians over seeds -0.709 to -0.583
+  image MAPE            C-A          median -0.225 mean -0.171 range -0.749 to +0.518  better/unchanged/worse 18/0/9  medians over seeds -0.230 to -0.208
+  image MAPE            D-B          median -0.312 mean -0.156 range -0.883 to +0.655  better/unchanged/worse 17/0/10  medians over seeds -0.324 to -0.282
+  image MAPE            (D-C)-(B-A)  median -0.008 mean +0.015 range -0.504 to +0.660  better/unchanged/worse //  medians over seeds -0.008 to -0.006
+  absolute total error  B-A          median -0.166 mean -1.338 range -5.116 to +0.519  better/unchanged/worse 14/0/13  medians over seeds -0.166 to +0.169
+  absolute total error  D-C          median -0.264 mean -0.997 range -4.836 to +0.479  better/unchanged/worse 18/0/9  medians over seeds -0.407 to -0.168
+  absolute total error  C-A          median -0.766 mean -0.713 range -1.248 to +1.082  better/unchanged/worse 25/0/2  medians over seeds -0.933 to -0.756
+  absolute total error  D-B          median -0.762 mean -0.372 range -1.242 to +1.084  better/unchanged/worse 18/0/9  medians over seeds -0.818 to -0.761
+  absolute total error  (D-C)-(B-A)  median +0.003 mean +0.341 range -0.775 to +2.061  better/unchanged/worse //  medians over seeds +0.003 to +0.004
+
+Per system, seed 1: mean image MAPE / mean signed total error (%)
+  ME1_AHU2   A  3.76 /  -4.23   B  4.11 /  -4.63   C  3.23 /  -2.99   D  3.41 /  -3.39
+  newR01     A  7.21 /  -7.11   B  5.82 /  -5.51   C  6.64 /  -6.36   D  5.41 /  -4.75
+  F-110      A  1.17 /  -1.11   B  1.31 /  -1.40   C  0.94 /  -0.10   D  0.85 /  -0.39
+  F-111-1    A  0.75 /  -0.63   B  1.12 /  -1.13   C  0.58 /  +0.36   D  0.54 /  -0.14
+  F-111-2    A  0.98 /  -0.89   B  1.16 /  -1.17   C  0.99 /  +0.17   D  1.16 /  -0.12
+  FCU-211-1  A  3.14 /  -1.03   B  2.49 /  -0.85   C  3.22 /  +0.04   D  2.52 /  +0.22
+  FCU-211-2  A  4.68 /  -4.73   B  1.15 /  -0.24   C  4.79 /  -3.79   D  1.35 /  +0.75
+  FCU-211-3  A  4.70 /  -3.45   B  2.69 /  +0.51   C  4.63 /  -2.69   D  3.06 /  +1.30
+  FCU-211-4  A  6.09 /  -5.15   B  2.03 /  -0.18   C  5.93 /  -4.16   D  2.17 /  +0.87
+Scale (m per px) with long minus short side is larger by 0.78 to 1.30%, median 1.02%
