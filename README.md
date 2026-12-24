@@ -1,6 +1,6 @@
-# Duct length take-off from color-annotated drawings: code and data
+# Open-Source Image-Based Quantity Take-Off of HVAC Duct Lengths from Color-Annotated Drawings: code and data
 
-This package contains the image-measuring code, the synthetic test images, the field-test images and the scripts that reproduce the reported results of the study on tablet-based quantity take-off of HVAC duct lengths from color-annotated drawings.
+This package contains the image-measuring code, the synthetic test images, the field-test images and the scripts that reproduce the reported results of the paper "Open-Source Image-Based Quantity Take-Off of HVAC Duct Lengths from Color-Annotated Drawings".
 
 ## Contents
 
