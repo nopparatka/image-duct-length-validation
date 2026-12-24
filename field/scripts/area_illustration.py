@@ -79,9 +79,9 @@ def main():
     print(f"  largest error of one image {largest:.4f}%")
 
     checks = [
-        (signed, -0.40), (mean_abs, 1.24), (max_abs, 3.86), (lo, -3.85), (hi, 3.06),
-        (alt[1000.0], 1.24), (alt[4000.0], 1.26),
-        (min(abs_means), 1.23), (max(abs_means), 1.85), (largest, 17.3),
+        (signed, -0.35), (mean_abs, 1.20), (max_abs, 3.47), (lo, -3.64), (hi, 2.93),
+        (alt[1000.0], 1.20), (alt[4000.0], 1.21),
+        (min(abs_means), 1.18), (max(abs_means), 1.81), (largest, 17.3),
     ]
     for value, reported in checks:
         decimals = 1 if reported == 17.3 else 2

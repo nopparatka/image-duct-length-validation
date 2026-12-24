@@ -55,10 +55,11 @@ Field test (main result, nine systems):
 python field/scripts/analyse_field.py
 python field/scripts/measure_field.py 1-20 field_remeasured.csv
 python field/scripts/analyse_field.py field_remeasured.csv
+python field/scripts/posthoc_sensitivity.py
 python field/scripts/measure_line_width.py field <output folder>
 ```
 
-The first command computes all field-test statistics from the stored measurements. The second re-measures the 54 field images (both bases, seeds 1 to 20) and the third repeats the analysis on the new measurements. The analysis applies an explicit list of the nine included systems and stops with an error unless it finds 9 systems, 27 images, 99 per-color values and 203 line-width pieces.
+The first command computes all field-test statistics from the stored measurements. `posthoc_sensitivity.py` reproduces the post hoc sensitivity analyses of the supplement (Section S12) from the stored measurements. The second re-measures the 54 field images (both bases, seeds 1 to 20) and the third repeats the analysis on the new measurements. The analysis applies an explicit list of the nine included systems and stops with an error unless it finds 9 systems, 27 images, 99 per-color values and 203 line-width pieces.
 
 Synthetic sets:
 
