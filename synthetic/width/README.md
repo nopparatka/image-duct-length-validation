@@ -9,27 +9,27 @@ Criterion: MAPE <= 5% and no colour lost, per level (2 layouts, 12 colour values
 
 | Target px | Position | FWHM px | 2000 px wide: MAPE, seed 1 | seeds passing | 1000 px wide: MAPE, seed 1 | seeds passing |
 |---|---|---|---|---|---|---|
-| 3.2 | A | 3.0 | 16.2% FAIL | 0/20 | 15.9% FAIL | 0/20 |
-| 3.2 | B | 3.3 | 34.8% FAIL | 0/20 | 34.6% FAIL | 0/20 |
-| 3.5 | A | 3.3 | 1.6% pass | 19/20 | 1.7% pass | 18/20 |
-| 3.5 | B | 3.6 | 32.1% FAIL | 0/20 | 14.7% FAIL | 0/20 |
-| 4.0 | A | 3.9 | 1.9% pass | 20/20 | 2.0% pass | 20/20 |
-| 4.0 | B | 4.0 | 2.0% pass | 20/20 | 2.2% pass | 20/20 |
-| 4.5 | A | 4.6 | 2.0% pass | 20/20 | 2.1% pass | 20/20 |
-| 4.5 | B | 4.3 | 2.0% pass | 20/20 | 2.2% pass | 20/20 |
-| 5.0 | A | 5.0 | 1.9% pass | 20/20 | 2.3% pass | 20/20 |
-| 5.0 | B | 4.9 | 2.3% pass | 20/20 | 2.4% pass | 20/20 |
-| 5.2 | A | 5.0 | 1.9% pass | 20/20 | 2.3% pass | 20/20 |
-| 5.2 | B | 5.3 | 2.5% pass | 20/20 | 2.4% pass | 20/20 |
+| 3.2 | A | 3.0 | 16.15% FAIL | 0/20 | 15.92% FAIL | 0/20 |
+| 3.2 | B | 3.3 | 34.75% FAIL | 0/20 | 34.57% FAIL | 0/20 |
+| 3.5 | A | 3.3 | 1.55% pass | 19/20 | 1.74% pass | 18/20 |
+| 3.5 | B | 3.6 | 32.14% FAIL | 0/20 | 14.66% FAIL | 0/20 |
+| 4.0 | A | 3.9 | 1.92% pass | 20/20 | 1.96% pass | 20/20 |
+| 4.0 | B | 4.0 | 1.97% pass | 20/20 | 2.15% pass | 20/20 |
+| 4.5 | A | 4.6 | 2.02% pass | 20/20 | 2.14% pass | 20/20 |
+| 4.5 | B | 4.3 | 2.03% pass | 20/20 | 2.21% pass | 20/20 |
+| 5.0 | A | 5.0 | 1.94% pass | 20/20 | 2.25% pass | 20/20 |
+| 5.0 | B | 4.9 | 2.29% pass | 20/20 | 2.37% pass | 20/20 |
+| 5.2 | A | 5.0 | 1.86% pass | 20/20 | 2.32% pass | 20/20 |
+| 5.2 | B | 5.3 | 2.45% pass | 20/20 | 2.41% pass | 20/20 |
 
-Position A = original coordinates (main result); B = the same network moved by +0.5 px in x and y (secondary).
+Position A = original coordinates (main result); B = the same network moved by +0.5 px in x and y (secondary). Each MAPE is the mean of the 12 absolute per-colour errors computed from the measured and true lengths in `results_seeds.csv`, rounded once for display.
 At and above the 4.0 px target, no colour was lost in any seed or position; the largest single-colour error over all seeds was 5.4% (1000 px wide) and 3.6% (2000 px wide).
 At 3.5 px the outcome depends on where the line falls on the pixel grid, so 3.5 px is not a safe width although the main result passes.
 
 ## Comparison with the sensitivity set
 - Same layouts, colours, order, geometry, reference line and scoring. The drawing method differs: exact-coverage edges here, `cv2.line(..., cv2.LINE_AA)` there, because `cv2.line` takes whole pixels only.
 - Check at the low end: sensitivity set, nominal 2 px (FWHM 3.2) fails, MAPE 7.9% (2000) and 8.1% (1000); here 3.2 px fails too, with larger errors (16-35%). The verdict agrees, the size of the error does not.
-- Check at the high end: sensitivity set, nominal 3 px (FWHM 5.2) MAPE 2.3% and 2.7%; here 5.2 px 1.9-2.5% and 2.3-2.4%.
+- Check at the high end: sensitivity set, nominal 3 px (FWHM 5.2) MAPE 2.3% and 2.7%; here 5.2 px 1.86-2.45% and 2.32-2.41%.
 - Use the two sets together for pass or fail, not for the size of the error near the limit.
 
 ## Limits
