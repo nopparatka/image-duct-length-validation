@@ -76,13 +76,13 @@ python synthetic/width/scripts/run_width.py synthetic/width synthetic/sensitivit
 python synthetic/width/scripts/summarise.py synthetic/width
 ```
 
-Sheet-area illustration (Section 4 and Section S8 of the paper; assumed airflows, not a validation of real area or cost):
+Sheet-metal area estimation (Section 5 and Section S8 of the paper; propagation of the length errors under a fixed estimating rule, not a validation of real sheet consumption or cost):
 
 ```
-python field/scripts/area_illustration.py
+python field/scripts/area_estimation.py
 ```
 
-It prints the assumed duct sizes and the total sheet-area errors for seed 1, for Q0 = 1000, 2000 and 4000 cfm and over seeds 1 to 20, and stops with an error unless they agree with the values in the paper.
+It uses the seven systems with one duct size per color (21 images), prints Tables S8a to S8d and the mean absolute total-length error of the same images, and stops with an error unless the values agree with the paper. All nine systems remain in the length analysis.
 
 Line width (FWHM) of the synthetic images. `measure_width.py` takes the set folder, a file pattern and the half width of the cross-section in px (default 15). It always writes `widths_fwhm.csv` into the set folder, so run it on a copy that holds only the `images/` folder:
 
